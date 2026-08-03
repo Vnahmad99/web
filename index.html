@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KhangScript Hub</title>
+  <title>Gaidepalimi Hub</title>
   <meta name="google-site-verification" content="k-qjJ_cwBHV9bH4Mj-vTuTTFS2svWr3uqHY8bzRQeEA" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -216,7 +216,7 @@
       border: 1px solid rgba(255,255,255,.1);
       border-radius: 20px;
       width: 100%;
-      max-width: 540px;
+      max-width: 640px;
       overflow: hidden;
       transform: translateY(20px) scale(.97);
       transition: transform .3s cubic-bezier(.34,1.56,.64,1);
@@ -265,6 +265,28 @@
       margin-bottom: .5rem;
     }
 
+    .script-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .script-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .script-btn.active {
+      background: linear-gradient(90deg,#059669,#14b8a6);
+      color: white;
+      border-color: rgba(5,150,105,0.6);
+    }
+
     .script-box {
       background: #07070f;
       border: 1px solid rgba(255,255,255,.08);
@@ -277,6 +299,8 @@
       line-height: 1.6;
       margin-bottom: 1rem;
       user-select: all;
+      max-height: 180px;
+      overflow: auto;
     }
 
     .copy-btn {
@@ -315,7 +339,7 @@
 
 <div class="page">
   <div class="badge">Roblox Script Hub</div>
-  <h1>Khang Script Hub</h1>
+  <h1>Gaidepalimi Hub</h1>
   <p class="subtitle">Select a game to get the script — copy with one click, paste into your executor.</p>
 
   <div class="grid">
@@ -366,7 +390,10 @@
         <span class="modal-title" id="modal-title"></span>
         <button class="close-btn" onclick="closeModal()">✕</button>
       </div>
-      <div class="modal-label">Script — copy &amp; paste into your executor</div>
+      <div class="modal-label">Script — chọn script, sau đó copy &amp; paste vào executor</div>
+
+      <div class="script-list" id="script-list" style="display:none"></div>
+
       <div class="script-box" id="script-text"></div>
       <button class="copy-btn idle" id="copy-btn" onclick="copyScript()">
         <svg id="copy-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -416,29 +443,90 @@
       title: '🍎 Blox Fruits',
       img:   'https://tr.rbxcdn.com/180DAY-65f8caa6b19f89964141f27c1e3b7fa0/768/432/Image/Webp/noFilter',
       theme: 'bf',
-      code:  'loadstring(game:HttpGet("https://raw.githubusercontent.com/Khangdz28/Mains/refs/heads/main/BloxFruits"))()'
+      code:  'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Delfi/refs/heads/main/BFGifter"))()'
     },
     gag: {
       title: '🌱 Grow A Garden 2',
       img:   'https://tr.rbxcdn.com/180DAY-d3506c96f41fb1085677cfc175c2bad3/768/432/Image/Webp/noFilter',
       theme: 'gag',
-      code:  'loadstring(game:HttpGet("https://raw.githubusercontent.com/Hub-dev33/Main/refs/heads/main/ALLinOne.lua"))()'
+      subs: [
+        {
+          name: 'Gifter',
+          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/SupportUserRoblox/FreeRobux/refs/heads/main/DelfiScript"))()'
+        },
+        {
+          name: 'Spawner',
+          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Delfi/refs/heads/main/v4"))()'
+        },
+        {
+          name: 'Speed Hub',
+          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Speed-Hub-X/refs/heads/main/Speed%20Hub%20X.lua"))()'
+        },
+        {
+          name: 'Wishub',
+          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/WisHub/refs/heads/main/NAT"))()'
+        },
+        {
+          name: 'Mail Bypass',
+          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Luaris/refs/heads/main/BypassMail"))()'
+        },
+        {
+          name: 'Big Froot',
+          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/BigFoot/refs/heads/main/AutoGuild"))()'
+        }
+      ]
     }
   };
 
   let copyTimer = null;
   let activeTheme = '';
+  let selectedSubIndex = 0;
 
   function openModal(key) {
     const d = scripts[key];
-    activeTheme = d.theme;
+    if (!d) return;
+    activeTheme = d.theme || '';
     document.getElementById('modal-title').textContent = d.title;
-    document.getElementById('modal-banner').src = d.img;
-    document.getElementById('modal-banner').alt = d.title;
-    document.getElementById('script-text').textContent = d.code;
+    document.getElementById('modal-banner').src = d.img || '';
+    document.getElementById('modal-banner').alt = d.title || '';
+    // If the script has subs (multiple scripts), render selector buttons
+    const scriptListEl = document.getElementById('script-list');
+    if (d.subs && Array.isArray(d.subs) && d.subs.length) {
+      scriptListEl.style.display = 'flex';
+      scriptListEl.innerHTML = '';
+      d.subs.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'script-btn' + (i === 0 ? ' active' : '');
+        btn.textContent = s.name;
+        btn.type = 'button';
+        btn.addEventListener('click', () => selectScript(key, i));
+        scriptListEl.appendChild(btn);
+      });
+      // default to first
+      selectedSubIndex = 0;
+      document.getElementById('script-text').textContent = d.subs[0].code;
+    } else {
+      scriptListEl.style.display = 'none';
+      document.getElementById('script-text').textContent = d.code || '';
+    }
     resetCopyBtn();
     document.getElementById('overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
+  }
+
+  function selectScript(key, index) {
+    const d = scripts[key];
+    if (!d || !d.subs || !d.subs[index]) return;
+    selectedSubIndex = index;
+    // update script text
+    document.getElementById('script-text').textContent = d.subs[index].code;
+    // update active button style
+    const listChildren = Array.from(document.getElementById('script-list').children);
+    listChildren.forEach((el, i) => {
+      if (i === index) el.classList.add('active'); else el.classList.remove('active');
+    });
+    // reset copy button state
+    resetCopyBtn();
   }
 
   function closeModal() {
@@ -471,7 +559,7 @@
     const btn   = document.getElementById('copy-btn');
     const label = document.getElementById('copy-label');
     const icon  = document.getElementById('copy-icon');
-    btn.className = 'copy-btn idle ' + activeTheme;
+    btn.className = 'copy-btn idle ' + (activeTheme || '');
     label.textContent = 'Copy Script';
     icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>';
   }
