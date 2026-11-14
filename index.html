@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gaiidepalimi Hub</title>
+  <title>Anime Adventures Hub</title>
   <meta name="google-site-verification" content="k-qjJ_cwBHV9bH4Mj-vTuTTFS2svWr3uqHY8bzRQeEA" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -59,7 +59,12 @@
       color: #c084fc;
       margin-bottom: 1.2rem;
     }
-    .badge::before { content: "●"; font-size: 8px; animation: pulse 1.6s ease infinite; }
+
+    .badge::before {
+      content: "●";
+      font-size: 8px;
+      animation: pulse 1.6s ease infinite;
+    }
 
     @keyframes pulse {
       0%,100% { opacity: 1; }
@@ -85,7 +90,6 @@
       text-align: center;
     }
 
-    /* Desktop: auto-fit; Mobile: 2 columns so all cards show */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -93,8 +97,11 @@
       width: 100%;
       max-width: 980px;
     }
+
     @media (min-width: 680px) {
-      .grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
     }
 
     .card {
@@ -135,13 +142,17 @@
     .card-thumb-wrap::after {
       content: '';
       position: absolute;
-      bottom: 0; left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       height: 70px;
       background: linear-gradient(to top, rgba(10,10,20,.9) 0%, transparent 100%);
       pointer-events: none;
     }
 
-    .card-body { padding: clamp(8px,2vw,16px) clamp(10px,2.5vw,18px) clamp(10px,2.5vw,20px); }
+    .card-body {
+      padding: clamp(8px,2vw,16px) clamp(10px,2.5vw,18px) clamp(10px,2.5vw,20px);
+    }
 
     .card-tag {
       display: inline-block;
@@ -154,8 +165,11 @@
       margin-bottom: clamp(4px,1vw,8px);
     }
 
-    .bf  .card-tag  { background: rgba(234,179,8,.18);  color: #fde047; border: 1px solid rgba(234,179,8,.35); }
-    .gag .card-tag  { background: rgba(20,184,166,.18);  color: #5eead4; border: 1px solid rgba(20,184,166,.35); }
+    .aa .card-tag {
+      background: rgba(234,179,8,.18);
+      color: #fde047;
+      border: 1px solid rgba(234,179,8,.35);
+    }
 
     .card-title {
       font-size: clamp(13px,2.5vw,18px);
@@ -186,11 +200,14 @@
       cursor: pointer;
       transition: filter .2s, transform .15s;
     }
-    .card-btn:active { transform: scale(.97); }
-    .card-btn:hover  { filter: brightness(1.12); }
 
-    .bf  .card-btn  { background: linear-gradient(90deg,#b45309,#f59e0b); color: #fff; }
-    .gag .card-btn  { background: linear-gradient(90deg,#059669,#14b8a6); color: #fff; }
+    .card-btn:active { transform: scale(.97); }
+    .card-btn:hover { filter: brightness(1.12); }
+
+    .aa .card-btn {
+      background: linear-gradient(90deg,#b45309,#f59e0b);
+      color: #fff;
+    }
 
     .overlay {
       position: fixed;
@@ -206,6 +223,7 @@
       pointer-events: none;
       transition: opacity .2s;
     }
+
     .overlay.open {
       opacity: 1;
       pointer-events: all;
@@ -221,6 +239,7 @@
       transform: translateY(20px) scale(.97);
       transition: transform .3s cubic-bezier(.34,1.56,.64,1);
     }
+
     .overlay.open .modal {
       transform: translateY(0) scale(1);
     }
@@ -232,7 +251,9 @@
       display: block;
     }
 
-    .modal-inner { padding: 1.5rem 1.6rem 1.7rem; }
+    .modal-inner {
+      padding: 1.5rem 1.6rem 1.7rem;
+    }
 
     .modal-header {
       display: flex;
@@ -240,21 +261,33 @@
       justify-content: space-between;
       margin-bottom: 1.2rem;
     }
-    .modal-title { font-size: 17px; font-weight: 800; color: #fff; }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
 
     .close-btn {
-      width: 32px; height: 32px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: rgba(255,255,255,.05);
       color: var(--muted);
       font-size: 18px;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background .15s, color .15s;
       line-height: 1;
     }
-    .close-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+    .close-btn:hover {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+    }
 
     .modal-label {
       font-size: 11px;
@@ -263,41 +296,6 @@
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: .5rem;
-    }
-
-    .script-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    /* More prominent script buttons */
-    .script-btn {
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(5,150,105,0.10), rgba(20,184,166,0.04));
-      color: #dffbf6;
-      border: 1px solid rgba(20,184,166,0.14);
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
-      transition: transform .12s, box-shadow .12s, filter .12s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .script-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(5,150,105,0.12);
-      filter: brightness(1.06);
-    }
-    .script-btn.active {
-      background: linear-gradient(90deg,#059669,#14b8a6);
-      color: #fff;
-      border-color: rgba(5,150,105,0.6);
-      box-shadow: 0 20px 60px rgba(5,150,105,0.16);
     }
 
     .script-box {
@@ -331,10 +329,21 @@
       gap: 8px;
       transition: all .2s;
     }
-    .copy-btn.idle    { background: linear-gradient(90deg,#6d28d9,#a855f7); color: #fff; }
-    .copy-btn.idle.bf { background: linear-gradient(90deg,#b45309,#f59e0b); }
-    .copy-btn.idle.gag{ background: linear-gradient(90deg,#059669,#14b8a6); }
-    .copy-btn.success { background: linear-gradient(90deg,#059669,#10b981); color: #fff; }
+
+    .copy-btn.idle {
+      background: linear-gradient(90deg,#6d28d9,#a855f7);
+      color: #fff;
+    }
+
+    .copy-btn.idle.aa {
+      background: linear-gradient(90deg,#b45309,#f59e0b);
+    }
+
+    .copy-btn.success {
+      background: linear-gradient(90deg,#059669,#10b981);
+      color: #fff;
+    }
+
     .copy-btn:hover { filter: brightness(1.1); }
     .copy-btn:active { transform: scale(.98); }
 
@@ -351,66 +360,53 @@
 <canvas id="stars-canvas"></canvas>
 
 <div class="page">
-  <div class="badge">Roblox Script Hub</div>
-  <h1>Gaidepalimi Hub</h1>
-  <p class="subtitle">Select a game to get the script — copy with one click, paste into your executor.</p>
+  <div class="badge">Roblox Game Hub</div>
+  <h1>Anime Adventures Hub</h1>
+  <p class="subtitle">Select a game to view its available script.</p>
 
   <div class="grid">
-
-    <!-- Blox Fruits (left) -->
-    <div class="card bf" onclick="openModal('bf')">
+    <div class="card aa" onclick="openModal('aa')">
       <div class="card-thumb-wrap">
-        <img src="https://tr.rbxcdn.com/180DAY-65f8caa6b19f89964141f27c1e3b7fa0/768/432/Image/Webp/noFilter" alt="Blox Fruits" loading="lazy" />
+        <img
+          src="https://tr.rbxcdn.com/180DAY-7ceb7a64126dbc19469cfdd375fbe762/256/256/Image/Webp/noFilter"
+          alt="Anime Adventures"
+          loading="lazy"
+        />
       </div>
       <div class="card-body">
         <span class="card-tag">Adventure</span>
-        <div class="card-title">🍎 Blox Fruits</div>
-        <p class="card-desc">Auto farm, auto quest, fruit sniper and powerful combat features for all seas.</p>
-        <button class="card-btn">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M12 5v11M5 19h14"/></svg>
+        <div class="card-title">🎌 Anime Adventures</div>
+        <p class="card-desc">Anime Adventures script and game information.</p>
+        <button class="card-btn" type="button">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M8 9l4-4 4 4M12 5v11M5 19h14"/>
+          </svg>
           Get Script
         </button>
       </div>
     </div>
-
-    <!-- Grow A Garden 2 (right) -->
-    <div class="card gag" onclick="openModal('gag')">
-      <div class="card-thumb-wrap">
-        <img src="https://tr.rbxcdn.com/180DAY-d3506c96f41fb1085677cfc175c2bad3/768/432/Image/Webp/noFilter" alt="Grow A Garden 2" loading="lazy" />
-      </div>
-      <div class="card-body">
-        <span class="card-tag">Simulator</span>
-        <div class="card-title">🌱 Grow A Garden 2</div>
-        <p class="card-desc">Auto farm, auto collect, speed hack and many other powerful features.</p>
-        <button class="card-btn">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M12 5v11M5 19h14"/></svg>
-          Get Script
-        </button>
-      </div>
-    </div>
-
   </div>
 
-  <div class="footer">Made by Gaidepalimi &nbsp;·&nbsp; Paste into your executor and hit Execute</div>
+  <div class="footer">Made by Gaidepalimi</div>
 </div>
 
-<!-- Modal -->
 <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
   <div class="modal" id="modal">
     <img class="modal-banner" id="modal-banner" src="" alt="" />
     <div class="modal-inner">
       <div class="modal-header">
         <span class="modal-title" id="modal-title"></span>
-        <button class="close-btn" onclick="closeModal()">✕</button>
+        <button class="close-btn" type="button" aria-label="Close" onclick="closeModal()">✕</button>
       </div>
-      <div class="modal-label">Script — choose a script, then copy &amp; paste into your executor</div>
 
-      <div class="script-list" id="script-list" style="display:none"></div>
+      <div class="modal-label">Anime Adventures script</div>
 
       <div class="script-box" id="script-text"></div>
-      <button class="copy-btn idle" id="copy-btn" onclick="copyScript()">
+
+      <button class="copy-btn idle" id="copy-btn" type="button" onclick="copyScript()">
         <svg id="copy-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
         </svg>
         <span id="copy-label">Copy Script</span>
       </button>
@@ -423,10 +419,11 @@
   const canvas = document.getElementById('stars-canvas');
   const ctx = canvas.getContext('2d');
   let stars = [];
+
   function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    stars = Array.from({length: 130}, () => ({
+    stars = Array.from({ length: 130 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       r: Math.random() * 1.4 + .3,
@@ -434,6 +431,7 @@
       speed: Math.random() * .004 + .002
     }));
   }
+
   function drawStars() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     stars.forEach(s => {
@@ -446,121 +444,73 @@
     });
     requestAnimationFrame(drawStars);
   }
+
   resize();
   window.addEventListener('resize', resize);
   drawStars();
 
-  /* ── Scripts data ── */
-  const scripts = {
-    bf:  {
-      title: '🍎 Blox Fruits',
-      img:   'https://tr.rbxcdn.com/180DAY-65f8caa6b19f89964141f27c1e3b7fa0/768/432/Image/Webp/noFilter',
-      theme: 'bf',
-      code:  'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Delfi/refs/heads/main/BFGifter"))()'
-    },
-    gag: {
-      title: '🌱 Grow A Garden 2',
-      img:   'https://tr.rbxcdn.com/180DAY-d3506c96f41fb1085677cfc175c2bad3/768/432/Image/Webp/noFilter',
-      theme: 'gag',
-      subs: [
-        {
-          name: 'Gifter',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/SupportUserRoblox/FreeRobux/refs/heads/main/DelfiScript"))()'
-        },
-        {
-          name: 'Spawner',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Delfi/refs/heads/main/v4"))()'
-        },
-        {
-          name: 'Speed Hub',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Speed-Hub-X/refs/heads/main/Speed%20Hub%20X.lua"))()'
-        },
-        {
-          name: 'Wishub',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/WisHub/refs/heads/main/NAT"))()'
-        },
-        {
-          name: 'Mail Bypass',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/Luaris/refs/heads/main/BypassMail"))()'
-        },
-        {
-          name: 'Big Froot',
-          code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/BigFoot/refs/heads/main/AutoGuild"))()'
-        }
-      ]
+  /* ── Game data ── */
+  const games = {
+    aa: {
+      title: '🎌 Anime Adventures',
+      img: 'https://tr.rbxcdn.com/180DAY-7ceb7a64126dbc19469cfdd375fbe762/256/256/Image/Webp/noFilter',
+      theme: 'aa',
+      code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Vnahmad99/AA/refs/heads/main/wait"))()'
     }
   };
 
   let copyTimer = null;
   let activeTheme = '';
-  let selectedSubIndex = 0;
+  let currentScriptCode = '';
 
   function openModal(key) {
-    const d = scripts[key];
-    if (!d) return;
-    activeTheme = d.theme || '';
-    document.getElementById('modal-title').textContent = d.title;
-    document.getElementById('modal-banner').src = d.img || '';
-    document.getElementById('modal-banner').alt = d.title || '';
-    // If the script has subs (multiple scripts), render selector buttons
-    const scriptListEl = document.getElementById('script-list');
-    if (d.subs && Array.isArray(d.subs) && d.subs.length) {
-      scriptListEl.style.display = 'flex';
-      scriptListEl.innerHTML = '';
-      d.subs.forEach((s, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'script-btn' + (i === 0 ? ' active' : '');
-        btn.textContent = s.name;
-        btn.type = 'button';
-        btn.addEventListener('click', () => selectScript(key, i));
-        scriptListEl.appendChild(btn);
-      });
-      // default to first
-      selectedSubIndex = 0;
-      document.getElementById('script-text').textContent = d.subs[0].code;
-    } else {
-      scriptListEl.style.display = 'none';
-      document.getElementById('script-text').textContent = d.code || '';
-    }
+    const game = games[key];
+    if (!game) return;
+
+    activeTheme = game.theme || '';
+    currentScriptCode = game.code || '';
+
+    document.getElementById('modal-title').textContent = game.title;
+    document.getElementById('modal-banner').src = game.img;
+    document.getElementById('modal-banner').alt = game.title;
+    document.getElementById('script-text').textContent = currentScriptCode;
+
     resetCopyBtn();
     document.getElementById('overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
-  function selectScript(key, index) {
-    const d = scripts[key];
-    if (!d || !d.subs || !d.subs[index]) return;
-    selectedSubIndex = index;
-    // update script text
-    document.getElementById('script-text').textContent = d.subs[index].code;
-    // update active button style
-    const listChildren = Array.from(document.getElementById('script-list').children);
-    listChildren.forEach((el, i) => {
-      if (i === index) el.classList.add('active'); else el.classList.remove('active');
-    });
-    // reset copy button state
-    resetCopyBtn();
-  }
-
   function closeModal() {
     document.getElementById('overlay').classList.remove('open');
     document.body.style.overflow = '';
-    if (copyTimer) clearTimeout(copyTimer);
+
+    if (copyTimer) {
+      clearTimeout(copyTimer);
+      copyTimer = null;
+    }
   }
 
-  function handleOverlayClick(e) {
-    if (e.target === document.getElementById('overlay')) closeModal();
+  function handleOverlayClick(event) {
+    if (event.target === document.getElementById('overlay')) {
+      closeModal();
+    }
   }
 
   function copyScript() {
-    const text = document.getElementById('script-text').textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      const btn   = document.getElementById('copy-btn');
+    if (!currentScriptCode) {
+      alert('Chưa có nội dung script để sao chép.');
+      return;
+    }
+
+    navigator.clipboard.writeText(currentScriptCode).then(() => {
+      const button = document.getElementById('copy-btn');
       const label = document.getElementById('copy-label');
-      const icon  = document.getElementById('copy-icon');
-      btn.className = 'copy-btn success';
+      const icon = document.getElementById('copy-icon');
+
+      button.className = 'copy-btn success';
       label.textContent = 'Copied!';
       icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
+
       if (copyTimer) clearTimeout(copyTimer);
       copyTimer = setTimeout(resetCopyBtn, 2500);
     }).catch(() => {
@@ -569,15 +519,19 @@
   }
 
   function resetCopyBtn() {
-    const btn   = document.getElementById('copy-btn');
+    const button = document.getElementById('copy-btn');
     const label = document.getElementById('copy-label');
-    const icon  = document.getElementById('copy-icon');
-    btn.className = 'copy-btn idle ' + (activeTheme || '');
+    const icon = document.getElementById('copy-icon');
+
+    button.className = 'copy-btn idle ' + activeTheme;
     label.textContent = 'Copy Script';
-    icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>';
+    icon.innerHTML =
+      '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>';
   }
 
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeModal();
+  });
 </script>
 </body>
 </html>
